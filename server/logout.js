@@ -1,0 +1,58 @@
+class UserAuth {
+    constructor() {
+        this.users = [];
+        this.currentUser = null;
+    }
+ 
+// login  commit 4
+
+    registerUser(username, email, password) {
+        const user = {
+            id: this.users.length + 1,
+            username: username,
+            email: email,
+            password: password,
+            createdAt: new Date(),
+            isActive: true
+        };
+        this.users.push(user);
+        return user;
+    }
+ 
+ 
+    loginUser(username, password) {
+        const user = this.users.find(u => u.username === username);
+        if (user && user.password === password) {
+            this.currentUser = user;
+            return true;
+        }
+        return false;
+    }
+ 
+
+    getUserProfile(userId) {
+        return this.users.find(u => u.id === userId);
+    }
+ 
+   
+    updateEmail(userId, newEmail) {
+        const user = this.users.find(u => u.id === userId);
+        if (user) {
+            user.email = newEmail;
+            return true;
+        }
+        return false;
+    }
+ 
+
+    deleteUser(userId) {
+        const index = this.users.findIndex(u => u.id === userId);
+        if (index !== -1) {
+            this.users.splice(index, 1);
+            return true;
+        }
+        return false;
+    }
+}
+
+module.exports = UserAuth;
