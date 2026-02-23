@@ -53,6 +53,5 @@ class UserAuth {
         return false;
     }
 }
- 
-// Export the class
+
 module.exports = UserAuth;
