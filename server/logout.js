@@ -33,7 +33,7 @@ class UserAuth {
         return this.users.find(u => u.id === userId);
     }
  
-    // Update user email
+   
     updateEmail(userId, newEmail) {
         const user = this.users.find(u => u.id === userId);
         if (user) {
