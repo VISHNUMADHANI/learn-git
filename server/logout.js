@@ -4,7 +4,7 @@ class UserAuth {
         this.currentUser = null;
     }
  
-// login  commit 3
+// login  commit 4
 
     registerUser(username, email, password) {
         const user = {
