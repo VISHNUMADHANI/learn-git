@@ -18,7 +18,7 @@ class UserAuth {
         return user;
     }
  
-    // Login user
+ 
     loginUser(username, password) {
         const user = this.users.find(u => u.username === username);
         if (user && user.password === password) {
